@@ -18,6 +18,7 @@ public class FoodController {
     @Autowired
     private FoodRepository repository;
 
+    @CrossOrigin(origins = "*", allowedHeaders = "*")
     @PostMapping
     public ResponseEntity<FoodResponseDTO> saveFood(@RequestBody FoodRequestDTO data) {
 
@@ -29,6 +30,7 @@ public class FoodController {
                 .body(new FoodResponseDTO(savedFood));
     }
 
+    @CrossOrigin(origins = "*", allowedHeaders = "*")
     @GetMapping
     public List<FoodResponseDTO> getAll(){
         return repository.findAll()
